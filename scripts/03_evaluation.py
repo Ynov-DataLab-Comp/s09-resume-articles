@@ -27,12 +27,19 @@ pd.set_option("display.width", 200); pd.set_option("display.max_columns", 30); p
 # ROUGE vs baselines, puis grille humaine sur 20 résumés (fidélité, clarté, hallucinations).
 
 # Config du groupe : lue dans projet.env (passée par job.ps1 / local.ps1)
-HF_ORG = os.environ.get("HF_ORG", "datalab-comp-ynov")   # défini dans projet.env
+HF_ORG = os.environ.get("HF_ORG", "ynov")   # défini dans projet.env
 GROUPE = os.environ.get("GROUPE", "groupeA")       # défini dans projet.env
-MODEL_ID = f"{HF_ORG}/s09-resume-articles-{GROUPE}"
+MODEL_ID = f"{HF_ORG}/datalab-s09-resume-articles-{GROUPE}"
 DATASET_ID = "csebuetnlp/xlsum"
 CHECKPOINT = "google/mt5-small"
 MAX_SRC, MAX_TGT = 512, 96
+
+# Création des repos dans le resource group Ynov du labo (sinon le Hub refuse l'écriture)
+from huggingface_hub import create_repo
+RESOURCE_GROUP_ID = os.environ.get("RESOURCE_GROUP_ID") or None
+def creer_repo(repo_id, repo_type="model"):
+    create_repo(repo_id, repo_type=repo_type, exist_ok=True, resource_group_id=RESOURCE_GROUP_ID)
+creer_repo(MODEL_ID)
 
 from datasets import load_dataset
 # Le repo utilise un ancien script de chargement : on lit directement sa version Parquet (branche refs/convert/parquet)

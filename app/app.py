@@ -3,7 +3,7 @@ import nltk
 from transformers import pipeline
 
 nltk.download("punkt", quiet=True); nltk.download("punkt_tab", quiet=True)
-MODEL_ID = "datalab-comp-ynov/s09-resume-articles-groupeA"  # à adapter
+MODEL_ID = "ynov/datalab-s09-resume-articles-groupeA"  # à adapter
 summarizer = pipeline("summarization", model=MODEL_ID)
 
 def resumer(texte):

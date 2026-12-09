@@ -26,9 +26,9 @@ pd.set_option("display.width", 200); pd.set_option("display.max_columns", 30); p
 # Longueur des articles et résumés, puis 2 baselines : **lead-3** (les 3 premières phrases) et le modèle de base sans fine-tuning.
 
 # Config du groupe : lue dans projet.env (passée par job.ps1 / local.ps1)
-HF_ORG = os.environ.get("HF_ORG", "datalab-comp-ynov")   # défini dans projet.env
+HF_ORG = os.environ.get("HF_ORG", "ynov")   # défini dans projet.env
 GROUPE = os.environ.get("GROUPE", "groupeA")       # défini dans projet.env
-MODEL_ID = f"{HF_ORG}/s09-resume-articles-{GROUPE}"
+MODEL_ID = f"{HF_ORG}/datalab-s09-resume-articles-{GROUPE}"
 DATASET_ID = "csebuetnlp/xlsum"
 CHECKPOINT = "google/mt5-small"
 MAX_SRC, MAX_TGT = 512, 96
