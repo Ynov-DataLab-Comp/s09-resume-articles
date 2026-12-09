@@ -1,1 +1,1 @@
-Mettre ici `grille_humaine.csv` une fois remplie (généré par `notebooks/03_evaluation.ipynb`).
+Mettre ici `grille_humaine.csv` une fois remplie (généré par `scripts/03_evaluation.py`).

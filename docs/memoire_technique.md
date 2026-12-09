@@ -1,6 +1,6 @@
 # Mémoire technique · S09 Résumé d'articles tech en français
 
-5 à 10 pages. Les figures produites par les notebooks (matrices, courbes, tableaux) vont dans `docs/figures/`.
+5 à 10 pages. Les figures produites par les scripts (matrices, courbes, tableaux) vont dans `docs/figures/`.
 
 1. Introduction et contexte
 2. Données (source, préparation, répartition)
